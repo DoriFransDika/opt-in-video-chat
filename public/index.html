@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Chat Opt-In — WebRTC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🎥 Video Chat Opt-In</h1>
+    <div class="sub">Profil hanya yang kamu pilih untuk dibagikan • tanpa lacak IP • tanpa tebak gender</div>
+  </div>
+  <span class="badge" id="online">menghubungkan…</span>
+</header>
+<main>
+  <section class="card">
+    <h2>Profilku (opt-in)</h2>
+    <div class="grid">
+      <label>Nama tampilan<input id="name" maxlength="24" value="bossque"></label>
+      <label>Negara<input id="country" maxlength="40" placeholder="Indonesia">
+        <span class="check"><input type="checkbox" id="shareCountry"> Bagikan negaraku</span></label>
+      <label>Kota/kabupaten<input id="city" maxlength="40" placeholder="Padang">
+        <span class="check"><input type="checkbox" id="shareCity"> Bagikan kota/kab.-ku</span></label>
+      <label>Gender di profil
+        <select id="gender"><option value="">Tidak diisi</option><option>Perempuan</option><option>Laki-laki</option><option>Lainnya</option></select>
+        <span class="check"><input type="checkbox" id="shareGender"> Bagikan genderku</span></label>
+    </div>
+    <h2>Filter lawan (hanya profil yang dibagikan)</h2>
+    <div class="grid">
+      <label>Negara<input id="fCountry" maxlength="40" placeholder="Semua"></label>
+      <label>Kota/kabupaten<input id="fCity" maxlength="40" placeholder="Semua"></label>
+      <label>Gender profil
+        <select id="fGender"><option value="">Semua</option><option>Perempuan</option><option>Laki-laki</option><option>Lainnya</option></select></label>
+    </div>
+    <label class="adult"><input type="checkbox" id="adult"> Saya berusia 18 tahun ke atas dan setuju pada aturan: tanpa konten seksual, tanpa pelecehan, wajah terlihat, dan saya bisa Report/Block kapan pun.</label>
+  </section>
+
+  <section class="stage">
+    <div class="panel">
+      <video id="remote" autoplay playsinline></video>
+      <div class="meta"><b id="pname">Belum match</b><div class="small" id="pmeta">Tekan Start / Spasi</div></div>
+    </div>
+    <div class="panel me">
+      <video id="local" autoplay muted playsinline></video>
+      <div class="meta"><b id="mename">bossque</b><div class="small">Kamera baru menyala saat kamu menekan Start</div></div>
+    </div>
+  </section>
+
+  <section class="card chat">
+    <div id="messages" aria-live="polite"></div>
+    <div class="chatrow">
+      <input id="chatInput" maxlength="500" placeholder="Tulis pesan…" disabled>
+      <button id="send" disabled>Kirim</button>
+    </div>
+  </section>
+</main>
+<div class="controls">
+  <button id="start">▶ Start / Next (Spasi)</button>
+  <button id="stop" class="danger">■ Stop</button>
+  <button id="mute" class="ghost">Mute</button>
+  <button id="camToggle" class="ghost">Kamera off</button>
+  <select id="reason" title="Alasan report">
+    <option value="konten tidak pantas">Konten tidak pantas</option>
+    <option value="pelecehan">Pelecehan</option>
+    <option value="diduga di bawah umur">Diduga di bawah umur</option>
+    <option value="spam">Spam</option>
+  </select>
+  <button id="report" class="ghost">🚩 Report + Block</button>
+  <span class="hint" id="status">Siap.</span>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
