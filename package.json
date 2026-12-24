@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"Random video chat WebRTC dengan profil opt-in, signaling, report/block, dan moderasi dasar.","engines":{"node":">=18"},"main":"server.js","name":"opt-in-video-chat","private":true,"scripts":{"start":"node server.js","test":"node test/signaling.test.js"},"version":"1.0.0"}
